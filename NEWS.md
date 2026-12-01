@@ -1,5 +1,7 @@
 # readr (development version)
 
+* `write_csv()` and other delimited writers now convert `POSIXlt` columns to UTC before adding the `Z` suffix (#1474).
+
 # readr 2.2.0
 
 This release advances many deprecations.
