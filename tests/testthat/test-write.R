@@ -61,6 +61,17 @@ test_that("roundtrip preserves dates and datetimes", {
   expect_equal(output$y, y)
 })
 
+test_that("POSIXlt columns are written in UTC (#1474)", {
+  utc <- as.POSIXct(c("2024-11-03 05:30:00", "2024-11-03 06:30:00"), tz = "UTC")
+  # Both instants have the same local clock time on either side of the DST change.
+  data <- tibble::tibble(time = as.POSIXlt(utc, tz = "America/New_York"))
+
+  expect_identical(
+    format_csv(data),
+    "time\n2024-11-03T05:30:00Z\n2024-11-03T06:30:00Z\n"
+  )
+})
+
 test_that("fails to create file in non-existent directory", {
   expect_snapshot(
     write_csv(mtcars, file.path(tempdir(), "x/y")),
