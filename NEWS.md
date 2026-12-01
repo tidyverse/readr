@@ -1,5 +1,11 @@
 # readr (development version)
 
+* `parse_time()` now accepts one or two digits for minutes in the `%M` format (#1489).
+
+* Date and time shortcuts now require all fields in their expanded formats.
+  To match a space between a shortcut and another field, include it in the
+  format, as in `%R %p` for `09:27 PM`.
+
 # readr 2.2.0
 
 This release advances many deprecations.

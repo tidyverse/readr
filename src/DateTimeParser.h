@@ -129,7 +129,13 @@ public:
 
   bool parse(const std::string& format) {
     consumeWhiteSpace(); // always consume leading whitespace
+    if (!parseFormat(format))
+      return false;
+    consumeWhiteSpace(); // always consume trailing whitespace
+    return isComplete();
+  }
 
+  bool parseFormat(const std::string& format) {
     std::string::const_iterator formatItr, formatEnd = format.end();
     for (formatItr = format.begin(); formatItr != formatEnd; ++formatItr) {
       // Whitespace in format matches 0 or more whitespace in date
@@ -203,7 +209,7 @@ public:
         hour_ %= 12;
         break;
       case 'M': // minute
-        if (!consumeInteger(2, &min_))
+        if (!consumeInteger(2, &min_, false))
           return false;
         break;
       case 'S': // seconds (integer)
@@ -268,20 +274,25 @@ public:
 
       // Compound formats
       case 'D':
-        parse("%m/%d/%y");
+        if (!parseFormat("%m/%d/%y"))
+          return false;
         break;
       case 'F':
-        parse("%Y-%m-%d");
+        if (!parseFormat("%Y-%m-%d"))
+          return false;
         break;
       case 'R':
-        parse("%H:%M");
+        if (!parseFormat("%H:%M"))
+          return false;
         break;
       case 'X':
       case 'T':
-        parse("%H:%M:%S");
+        if (!parseFormat("%H:%M:%S"))
+          return false;
         break;
       case 'x':
-        parse("%y/%m/%d");
+        if (!parseFormat("%y/%m/%d"))
+          return false;
         break;
 
       default:
@@ -289,9 +300,7 @@ public:
       }
     }
 
-    consumeWhiteSpace(); // always consume trailing whitespace
-
-    return isComplete();
+    return true;
   }
 
   DateTime makeDateTime() {
@@ -400,7 +409,7 @@ private:
     const char* end = std::min(dateItr_ + n, dateEnd_);
     bool ok = parseInt(dateItr_, end, *pOut);
 
-    return ok && (!exact || (dateItr_ - start) == n);
+    return ok && dateItr_ != start && (!exact || (dateItr_ - start) == n);
   }
 
   // Integer indexed from 1 with optional space

@@ -32,6 +32,28 @@ test_that("Compound formats work", {
   expect_equal(parse_datetime("10/02/03", "%x"), target)
 })
 
+test_that("date shortcuts require a complete date before the time", {
+  dates <- list("%F" = c("2024", "2024-04-15"), "%x" = c("24", "24/04/15"))
+  for (format in names(dates)) {
+    input <- paste(dates[[format]], "09:7:08")
+    expect_warning(
+      out <- parse_datetime(input, paste(format, "%H:%M:%S")),
+      "parsing failure"
+    )
+    expect_equal(problems(out)$row, 1L)
+    expect_true(is.na(out[1]))
+    expect_equal(out[2], ISOdatetime(2024, 4, 15, 9, 7, 8, tz = "UTC"))
+  }
+
+  expect_warning(
+    out <- parse_time(c("/09:27", "04/15/24/09:27"), "%D/%R"),
+    "parsing failure"
+  )
+  expect_equal(problems(out)$row, 1L)
+  expect_true(is.na(out[1]))
+  expect_equal(out[2], hms::hms(hours = 9, minutes = 27))
+})
+
 test_that("%y matches R behaviour", {
   expect_equal(
     parse_datetime("01-01-69", "%d-%m-%y"),
