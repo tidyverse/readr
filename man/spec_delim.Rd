@@ -297,8 +297,9 @@ turns off printing).
 spec_csv(system.file("extdata/mtcars.csv", package = "readr"))
 spec_csv(system.file("extdata/mtcars.csv.zip", package = "readr"))
 
-# Or directly from a string (must contain a newline)
+# Or directly from a string with I()
 spec_csv(I("x,y\n1,2\n3,4"))
+spec_csv(I("1,2"), col_names = c("x", "y"))
 
 # Column types --------------------------------------------------------------
 # By default, readr guesses the columns types, looking at 1000 rows
