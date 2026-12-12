@@ -271,6 +271,13 @@ test_that("options(readr.show_col_types) controls col spec printing", {
   expect_silent(out <- read_csv(readr_example("mtcars.csv")))
 })
 
+test_that("spec_csv() accepts single-line literal data", {
+  expect_equal(
+    spec_csv(I("1,x"), col_names = c("a", "b")),
+    spec_csv(I("1,x\n"), col_names = c("a", "b"))
+  )
+})
+
 test_that("`show_col_types` controls col spec printing", {
   # skip is temporarily necessary as of January 29 2022, due to the very
   # recent release of rlang 1.0.0

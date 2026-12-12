@@ -1,5 +1,7 @@
 # readr (development version)
 
+* `spec_csv()` and related functions now accept single-line literal data wrapped in `I()` (#1533).
+
 # readr 2.2.0
 
 This release advances many deprecations.

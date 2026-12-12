@@ -669,21 +669,27 @@ read_delimited <- function(
   show_col_types = should_show_types()
 ) {
   name <- source_name(file)
+  is_literal <- is.character(file) && inherits(file, "AsIs")
   # If connection needed, read once.
-  file <- standardise_path(file)
+  if (!is_literal) {
+    file <- standardise_path(file)
+  }
   if (is.connection(file)) {
     data <- datasource_connection(file, skip, skip_empty_rows, comment)
     if (empty_file(data[[1]])) {
       return(tibble::tibble())
     }
   } else {
-    if (!isTRUE(grepl("\n", file)[[1]]) && empty_file(file)) {
+    if (!is_literal && !isTRUE(grepl("\n", file)[[1]]) && empty_file(file)) {
       return(tibble::tibble())
     }
     if (is.character(file) && identical(locale$encoding, "UTF-8")) {
       # When locale is not set, file is probably marked as its correct encoding.
       # As default_locale() assumes file is UTF-8, file should be encoded as UTF-8 for non-UTF-8 MBCS locales.
       data <- enc2utf8(file)
+      if (is_literal) {
+        data <- I(data)
+      }
     } else {
       data <- file
     }
@@ -762,8 +768,9 @@ generate_spec_fun <- function(f) {
 #' spec_csv(system.file("extdata/mtcars.csv", package = "readr"))
 #' spec_csv(system.file("extdata/mtcars.csv.zip", package = "readr"))
 #'
-#' # Or directly from a string (must contain a newline)
+#' # Or directly from a string with I()
 #' spec_csv(I("x,y\n1,2\n3,4"))
+#' spec_csv(I("1,2"), col_names = c("x", "y"))
 #'
 #' # Column types --------------------------------------------------------------
 #' # By default, readr guesses the columns types, looking at 1000 rows
