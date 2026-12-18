@@ -270,9 +270,12 @@ guess_parser <- function(
 
 #' Parse factors
 #'
-#' `parse_factor()` is similar to [factor()], but generates a warning if
-#' `levels` have been specified and some elements of `x` are not found in those
-#' `levels`.
+#' By default, `parse_factor()` orders levels by their first appearance in `x`.
+#' The default for [factor()] is to sort the unique values of `x`. The sort
+#' order can depend on the locale.
+#'
+#' If you supply `levels`, `parse_factor()` warns about values in `x` that
+#' are missing from `levels`.
 #'
 #' @param levels Character vector of the allowed levels. When `levels = NULL`
 #'   (the default), `levels` are discovered from the unique values of `x`, in
@@ -287,8 +290,11 @@ guess_parser <- function(
 #' @family parsers
 #' @export
 #' @examples
-#' # discover the levels from the data
-#' parse_factor(c("a", "b"))
+#' # Compare the default level order
+#' parse_factor(c("b", "a"))
+#' factor(c("b", "a"))
+#'
+#' # Discover the levels from the data
 #' parse_factor(c("a", "b", "-99"))
 #' parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"))
 #' parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"), include_na = FALSE)
