@@ -42,13 +42,20 @@ is included in the levels of the constructed factor.}
 each field before parsing it?}
 }
 \description{
-\code{parse_factor()} is similar to \code{\link[=factor]{factor()}}, but generates a warning if
-\code{levels} have been specified and some elements of \code{x} are not found in those
-\code{levels}.
+By default, \code{parse_factor()} orders levels by their first appearance in \code{x}.
+The default for \code{\link[=factor]{factor()}} is to sort the unique values of \code{x}. The sort
+order can depend on the locale.
+}
+\details{
+If you supply \code{levels}, \code{parse_factor()} warns about values in \code{x} that
+are missing from \code{levels}.
 }
 \examples{
-# discover the levels from the data
-parse_factor(c("a", "b"))
+# Compare the default level order
+parse_factor(c("b", "a"))
+factor(c("b", "a"))
+
+# Discover the levels from the data
 parse_factor(c("a", "b", "-99"))
 parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"))
 parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"), include_na = FALSE)
