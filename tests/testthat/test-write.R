@@ -72,6 +72,20 @@ test_that("POSIXlt columns are written in UTC (#1474)", {
   )
 })
 
+test_that("POSIXlt columns keep fractional seconds when converted to UTC", {
+  withr::local_options(digits.secs = 3)
+  time <- strptime(
+    c("2024-02-03 01:02:00.123", "2024-02-03 01:02:59.99999999"),
+    "%Y-%m-%d %H:%M:%OS",
+    tz = "UTC"
+  )
+
+  expect_identical(
+    format_csv(tibble::tibble(time = time)),
+    "time\n2024-02-03T01:02:00.123Z\n2024-02-03T01:02:59.999Z\n"
+  )
+})
+
 test_that("fails to create file in non-existent directory", {
   expect_snapshot(
     write_csv(mtcars, file.path(tempdir(), "x/y")),
