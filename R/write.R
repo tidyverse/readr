@@ -468,6 +468,14 @@ output_column.double <- function(x, name) {
 
 #' @export
 output_column.POSIXt <- function(x, name) {
+  if (inherits(x, "POSIXlt")) {
+    # Convert whole seconds to UTC. POSIXct can lose precision in the fraction.
+    fraction <- x$sec %% 1
+    fraction[!is.finite(fraction)] <- 0
+    x$sec <- floor(x$sec)
+    x <- as.POSIXlt(as.POSIXct(x), tz = "UTC")
+    x$sec <- x$sec + fraction
+  }
   format(x, "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC", justify = "none")
 }
 
