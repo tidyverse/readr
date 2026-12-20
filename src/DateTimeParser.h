@@ -285,7 +285,9 @@ public:
         break;
 
       default:
-        cpp11::stop("Unsupported format %%%s", formatItr);
+        cpp11::stop(
+            "Unsupported format %%%s",
+            format.c_str() + (formatItr - format.begin()));
       }
     }
 
