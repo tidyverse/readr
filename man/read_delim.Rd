@@ -116,7 +116,9 @@ decompressed.
 Literal data is most useful for examples and tests. To be recognised as
 literal data, wrap the input with \code{I()}.}
 
-\item{delim}{Single character used to separate fields within a record.}
+\item{delim}{String used to separate fields within a record. Edition 2
+accepts multiple characters, such as \code{"::"}, and guesses the delimiter
+when \code{delim = NULL}. Edition 1 uses only the first byte of the string.}
 
 \item{quote}{Single character used to quote strings.}
 
