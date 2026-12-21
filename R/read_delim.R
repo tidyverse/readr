@@ -10,6 +10,9 @@ NULL
 #' decimal point. This format is common in some European countries.
 #' @inheritParams tokenizer_delim
 #' @inheritParams vroom::vroom
+#' @param delim String used to separate fields within a record. Edition 2
+#'   accepts multiple characters, such as `"::"`, and guesses the delimiter
+#'   when `delim = NULL`. Edition 1 uses only the first byte of the string.
 #' @param col_names Either `TRUE`, `FALSE` or a character vector
 #'   of column names.
 #'
@@ -755,6 +758,7 @@ generate_spec_fun <- function(f) {
 #'
 #' @return The `col_spec` generated for the file.
 #' @inheritParams read_delim
+#' @param delim Single character used to separate fields within a record.
 #' @export
 #' @examples
 #' # Input sources -------------------------------------------------------------
